@@ -1,0 +1,104 @@
+{
+  "realm": "full-cms",
+  "enabled": true,
+  "displayName": "Full CMS",
+  "registrationAllowed": false,
+  "resetPasswordAllowed": true,
+  "rememberMe": true,
+  "loginTheme": "keycloak",
+  "sslRequired": "external",
+  "defaultSignatureAlgorithm": "RS256",
+  "accessTokenLifespan": 300,
+  "roles": {
+    "realm": [
+      {
+        "name": "ADMIN",
+        "description": "Full administrative access: content + user management"
+      },
+      {
+        "name": "EDITOR",
+        "description": "Can manage CMS content (articles, pages, categories)"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "full-cms-admin",
+      "name": "Full CMS Admin UI",
+      "enabled": true,
+      "publicClient": true,
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "fullScopeAllowed": true,
+      "rootUrl": "http://localhost:3001",
+      "baseUrl": "/",
+      "redirectUris": [
+        "http://localhost:3001/*",
+        "http://localhost:5174/*"
+      ],
+      "webOrigins": [
+        "http://localhost:3001",
+        "http://localhost:5174"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:3001/*##http://localhost:5174/*"
+      }
+    },
+    {
+      "clientId": "full-cms-be",
+      "name": "Full CMS Backend (service account)",
+      "enabled": true,
+      "publicClient": false,
+      "protocol": "openid-connect",
+      "clientAuthenticatorType": "client-secret",
+      "secret": "full-cms-be-secret",
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true
+    }
+  ],
+  "users": [
+    {
+      "username": "admin",
+      "enabled": true,
+      "firstName": "Site",
+      "lastName": "Admin",
+      "email": "admin@fullcms.local",
+      "emailVerified": true,
+      "credentials": [
+        { "type": "password", "value": "admin", "temporary": false }
+      ],
+      "realmRoles": ["ADMIN", "EDITOR"]
+    },
+    {
+      "username": "editor",
+      "enabled": true,
+      "firstName": "Eddie",
+      "lastName": "Editor",
+      "email": "editor@fullcms.local",
+      "emailVerified": true,
+      "credentials": [
+        { "type": "password", "value": "editor", "temporary": false }
+      ],
+      "realmRoles": ["EDITOR"]
+    },
+    {
+      "username": "service-account-full-cms-be",
+      "enabled": true,
+      "serviceAccountClientId": "full-cms-be",
+      "clientRoles": {
+        "realm-management": [
+          "view-realm",
+          "view-users",
+          "query-users",
+          "manage-users"
+        ]
+      }
+    }
+  ]
+}
